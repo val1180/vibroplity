@@ -14,10 +14,12 @@ const { task, title = 'Забронируйте плиту — перезвон�
         <div class="kicker">Заявка</div>
         <h2>{title}</h2>
         <p class="call">Или напишите в <a href={SITE.telegram} target="_blank" rel="noopener">Telegram</a></p>
-        <p class="hours">Пункты выдачи · {SITE.hours}</p>
-        <ul class="points">
-          {SITE.points.map((p) => <li><i></i><span>{p.address}{p.metro && <span class="metro"> · {p.metro}</span>}</span></li>)}
-        </ul>
+        <p class="hours">Режим работы · {SITE.hours}</p>
+        {SITE.showPoints && (
+          <ul class="points">
+            {SITE.points.map((p) => <li><i></i><span>{p.address}{p.metro && <span class="metro"> · {p.metro}</span>}</span></li>)}
+          </ul>
+        )}
       </div>
       <LeadForm id={`leadForm${task ?? ''}`} source="Форма внизу страницы" task={task} />
     </div>

@@ -6,15 +6,15 @@ import { SITE } from '../data/site';
 const map = (address: string) => `https://yandex.by/maps/?text=${encodeURIComponent(`Минск, ${address}`)}`;
 ---
 <Base
-  title={`Контакты и пункты выдачи — аренда виброплит в Минске | ${SITE.name}`}
-  description={`Заявка на сайте, Telegram и три пункта выдачи виброплит в Минске: ул. Автомобилистов, 12; ул. К. Либкнехта, 54; ул. Домбровская, 10. ${SITE.hours}.`}
+  title={`Контакты — аренда виброплит в Минске | ${SITE.name}`}
+  description={`Заявка на сайте и Telegram: подскажем вес виброплиты, где забрать или привезём по Минску. ${SITE.hours}.`}
   crumbs={[{ label: 'Главная', href: '/' }, { label: 'Контакты' }]}
 >
   <section class="top">
     <div class="wrap">
       <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><span aria-current="page">Контакты</span></nav>
       <h1>Контакты</h1>
-      <p class="sub">Оставьте заявку или напишите в Telegram: подскажем вес плиты под ваш слой и проверим, в каком пункте она есть.</p>
+      <p class="sub">Оставьте заявку или напишите в Telegram: подскажем вес плиты под ваш слой и скажем, где её забрать.</p>
 
       <div class="grid">
         <button class="card big" type="button" data-lead>
@@ -30,9 +30,9 @@ const map = (address: string) => `https://yandex.by/maps/?text=${encodeURICompon
         </a>
       </div>
 
-      <h2>Пункты выдачи</h2>
+      <h2>{SITE.showPoints ? 'Пункты выдачи' : 'Где забрать'}</h2>
       <p class="hours">Режим работы: <b>{SITE.hours}</b></p>
-      <div class="points">
+      {SITE.showPoints && <div class="points">
         {SITE.points.map((p) => (
           <a class="point reveal" href={map(p.address)} target="_blank" rel="noopener">
             <span class="pin" aria-hidden="true"></span>
@@ -40,8 +40,8 @@ const map = (address: string) => `https://yandex.by/maps/?text=${encodeURICompon
             <span class="go">На карте →</span>
           </a>
         ))}
-      </div>
-      <p class="note">Перед приездом оставьте заявку или напишите в Telegram: плиты 300–500 кг есть не в каждом пункте, подвезём к нужному. Тяжёлые плиты везут прицепом или нашей доставкой по Минску и области — стоимость назовёт менеджер.</p>
+      </div>}
+      <p class="note">Адрес выдачи назовём по заявке или в Telegram — подберём ближайший к вам, где есть нужная плита. Тяжёлые плиты везут прицепом или нашей доставкой по Минску и области — стоимость назовёт менеджер.</p>
     </div>
   </section>
 

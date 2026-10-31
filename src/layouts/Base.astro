@@ -27,12 +27,12 @@ const business = {
   openingHours: SITE.openingHours,
   priceRange: 'BYN 20–180 / сутки',
   areaServed: 'Минск',
-  address: SITE.points.map((p) => ({
+  ...(SITE.showPoints ? { address: SITE.points.map((p) => ({
     '@type': 'PostalAddress',
     streetAddress: p.address,
     addressLocality: 'Минск',
     addressCountry: 'BY',
-  })),
+  })) } : {}),
 };
 const breadcrumbs = crumbs && {
   '@context': 'https://schema.org',
