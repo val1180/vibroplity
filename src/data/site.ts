@@ -9,7 +9,7 @@ export const SITE = {
   domain: 'vibroplity.by',
   url: 'https://vibroplity.by',
   telegram: 'https://t.me/erbf11',
-  email: 'info@vibroplity.by',
+  email: '', // Показываем только после проверки приёма почты.
   city: 'Минск',
   hours: 'пн–пт 9:00–18:00 · сб 9:00–18:00 · вс 9:00–18:00',
   openingHours: ['Mo-Fr 08:30-18:00', 'Sa 09:00-18:00', 'Su 09:00-18:00'], // schema.org — все пункты вместе: в сб и вс работает Домбровская, 10 (CRM, 31.10)
@@ -23,6 +23,6 @@ export const SITE = {
   ],
   // Счётчики — у каждого микросайта свои.
   // TODO(владелец): создать Метрику и GA4 для vibroplity.by и вписать сюда; пусто — не грузятся.
-  analytics: { metrika: 0, ga: '' },
+  analytics: { metrika: 114349743, ga: 'G-9RG4351992' },
 } as const;
 

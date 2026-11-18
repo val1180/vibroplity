@@ -1,3 +1,4 @@
+import { goal } from './analytics';
 // Заявки: все формы [data-lead-form] и кнопки [data-lead], открывающие всплывающую форму.
 // Доставка — через серверный /send.php (токен бота и адрес CRM только на сервере), как на
 // остальных микросайтах: POST { text, hp } → { ok }.
@@ -56,11 +57,6 @@ async function send(text: string, hp: string): Promise<boolean> {
   }
 }
 
-function goal(name: string) {
-  const w = window as unknown as { ym?: Function; gtag?: Function; YM_ID?: number };
-  try { if (typeof w.ym === 'function' && w.YM_ID) w.ym(w.YM_ID, 'reachGoal', name); } catch { /* нет метрики */ }
-  try { if (typeof w.gtag === 'function') w.gtag('event', name); } catch { /* нет GA */ }
-}
 
 document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
   form.addEventListener('submit', async (e) => {

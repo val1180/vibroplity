@@ -28,11 +28,25 @@ function load() {
     s.async = true;
     document.head.append(s);
     w.YM_ID = metrika;
-    w.ym(metrika, 'init', { ssr: true, webvisor: true, clickmap: true, accurateTrackBounce: true, trackLinks: true, referrer: document.referrer, url: location.href });
+    w.ym(metrika, 'init', { ssr: true, webvisor: false, clickmap: true, accurateTrackBounce: true, trackLinks: true, referrer: document.referrer, url: location.href });
   }
 }
 
 if (metrika || ga) {
-  ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach((e) => addEventListener(e, load, { once: true, passive: true }));
+  ['pointerdown', 'focusin', 'scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach((e) => addEventListener(e, load, { once: true, passive: true }));
   setTimeout(load, 8000);
 }
+
+// Goals contain only fixed event names, never the phone, name or form text.
+export function goal(name: string) {
+  if (!metrika && !ga) return;
+  load();
+  try { if (metrika && w.ym) w.ym(metrika, 'reachGoal', name); } catch { /* Analytics cannot block the form. */ }
+  try { if (ga && w.gtag) w.gtag('event', name); } catch { /* Analytics cannot block the form. */ }
+}
+document.addEventListener('click', (event) => {
+  const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
+  if (!link) return;
+  if (link.protocol === 'tel:') goal('phone_click');
+  else if (link.hostname === 't.me') goal('telegram_click');
+});

@@ -25,9 +25,9 @@ const map = (address: string) => `https://yandex.by/maps/?text=${encodeURICompon
         <a class="card" href={SITE.telegram} target="_blank" rel="noopener">
           <span class="lbl">Telegram</span><b>Написать</b><span class="hint">Ответим в рабочее время</span>
         </a>
-        <a class="card" href={`mailto:${SITE.email}`}>
+        {SITE.email && (<a class="card" href={`mailto:${SITE.email}`}>
           <span class="lbl">E-mail</span><b>{SITE.email}</b><span class="hint">Для договоров и счетов</span>
-        </a>
+        </a>)}
       </div>
 
       <h2>{SITE.showPoints ? 'Пункты выдачи' : 'Где забрать'}</h2>
