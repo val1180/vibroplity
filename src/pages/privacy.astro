@@ -1,5 +1,4 @@
 ---
-import { OPERATOR } from '../data/operator';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 const counters = [SITE.analytics.metrika && 'Яндекс Метрика', SITE.analytics.ga && 'Google Analytics'].filter(Boolean);
@@ -10,8 +9,6 @@ const counters = [SITE.analytics.metrika && 'Яндекс Метрика', SITE.
       <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><span aria-current="page">Политика конфиденциальности</span></nav>
       <h1>Политика конфиденциальности</h1>
       <p>Настоящая Политика определяет порядок обработки персональных данных посетителей сайта {SITE.domain} (далее — «Сайт») в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
-
-      <p>Оператор персональных данных — {OPERATOR.name}, УНП {OPERATOR.unp}. Юридический адрес: {OPERATOR.address}.</p>
 
       <h2>1. Какие данные мы собираем</h2>
       <ul>
