@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { SITE } from '../data/site';
 
-const map = (address: string) => `https://yandex.by/maps/?text=${encodeURIComponent(`Минск, ${address}`)}`;
 ---
 <Base
   title={`Контакты — аренда виброплит в Минске | ${SITE.name}`}
@@ -34,7 +33,7 @@ const map = (address: string) => `https://yandex.by/maps/?text=${encodeURICompon
       <p class="hours">Режим работы: <b>{SITE.hours}</b></p>
       {SITE.showPoints && <div class="points">
         {SITE.points.map((p) => (
-          <a class="point reveal" href={map(p.address)} target="_blank" rel="noopener">
+          <a class="point reveal" href={`https://yandex.by/maps/org/${p.mapId}/`} target="_blank" rel="noopener">
             <span class="pin" aria-hidden="true"></span>
             <span><b>{p.address}</b>{p.metro && <span class="metro">{p.metro}</span>}</span>
             <span class="go">На карте →</span>
