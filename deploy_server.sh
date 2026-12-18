@@ -7,5 +7,5 @@ cd "$(dirname "$0")"
 # Не монтируем host node_modules в Linux-контейнер: это ломает native-зависимости на macOS.
 npm ci --no-audit --no-fund
 npm run build
-rsync -rltz --delete --exclude tg_config.php --exclude crm_leads.log dist/ root@93.125.18.77:/srv/static/vibroplity/site/
+rsync -rltz --delete --exclude '/????????????????????????????????.txt' --exclude tg_config.php --exclude crm_leads.log dist/ root@93.125.18.77:/srv/static/vibroplity/site/
 curl -s -o /dev/null -w "https://vibroplity.by/ → %{http_code}\n" https://vibroplity.by/
