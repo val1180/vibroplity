@@ -6,14 +6,14 @@ import { SITE } from '../data/site';
 ---
 <Base
   title={`Контакты — аренда виброплит в Минске | ${SITE.name}`}
-  description={`Заявка на сайте и Telegram: подскажем вес виброплиты, где забрать или привезём по Минску. ${SITE.hours}.`}
+  description={`Телефон, заявка на сайте и Telegram: подскажем вес виброплиты, где забрать или привезём по Минску. ${SITE.hours}.`}
   crumbs={[{ label: 'Главная', href: '/' }, { label: 'Контакты' }]}
 >
   <section class="top">
     <div class="wrap">
       <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><span aria-current="page">Контакты</span></nav>
       <h1>Контакты</h1>
-      <p class="sub">Оставьте заявку или напишите в Telegram: подскажем вес плиты под ваш слой и скажем, где её забрать.</p>
+      <p class="sub">Позвоните <a href={`tel:${SITE.phone}`}>{SITE.phoneHuman}</a>, оставьте заявку или напишите в Telegram. Подскажем вес плиты под ваш слой и скажем, где её забрать.</p>
 
       <div class="grid">
         <button class="card big" type="button" data-lead>

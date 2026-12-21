@@ -7,7 +7,9 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
 ---
 <header class="hdr">
   <div class="wrap hd">
-    <a class="home" href="/" aria-label={`${SITE.name} — на главную`}><Logo /></a>
+    <div class="brand"><a class="home" href="/" aria-label={`${SITE.name} — на главную`}><Logo /></a>
+      <a class="phone" href={`tel:${SITE.phone}`}>{SITE.phoneHuman}</a>
+    </div>
     <nav id="nav" aria-label="Разделы">
       <a href="/#catalog">Цены</a>
       <a href="/#calc">Калькулятор</a>
@@ -37,7 +39,9 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
   .hdr { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); }
   /* Размытие — на подложке: в Safari backdrop-filter на самой шапке ломает position: fixed меню */
   .hdr::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .home { flex: none; }
+  .brand { display: grid; flex: none; }
+  .home { line-height: 1; }
+  .phone { font-size: 15px; font-weight: 700; line-height: 24px; white-space: nowrap; }
   .hd { display: flex; align-items: center; gap: 26px; height: 66px; }
   nav { display: flex; gap: 20px; font-weight: 600; font-size: 15px; color: var(--muted); }
   nav a { transition: color .15s; white-space: nowrap; }
