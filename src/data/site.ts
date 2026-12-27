@@ -8,7 +8,7 @@ export const SITE = {
   name: 'Виброплиты.by',
   domain: 'vibroplity.by',
   url: 'https://vibroplity.by',
-  telegram: 'https://t.me/erbf11',
+  telegram: 'https://t.me/stroyrentbybot?start=vibroplity',
   email: '', // Показываем только после проверки приёма почты.
   city: 'Минск',
   hours: 'по сети пн–пт 08:30–18:00, сб–вс 09:00–18:00. Время выдачи уточняйте при заказе',
